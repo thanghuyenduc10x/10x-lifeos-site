@@ -103,6 +103,27 @@
 .cz .x10cap .cap-consent{font-size:12px;line-height:18px;color:var(--muted);margin:0}
 .cz .x10cap .cap-consent a,.cz .x10cap .cap-fallback a{color:var(--accent)}
 .cz .x10cap .cap-fallback{color:var(--ink-2)}
+.cz-toc{margin:0 auto;max-width:760px;padding:16px 16px 0}
+.cz-toc__btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.cz-toc__btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
+.cz-toc[data-open="false"] .cz-toc__btn svg{transform:rotate(-90deg)}
+.cz-toc[data-open="false"] .cz-toc__list{display:none}
+.cz-toc__list,.cz-toc__list ol{list-style:none;margin:0;padding:0}
+.cz-toc__list{margin-top:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
+.cz-toc__list ol{padding-left:14px}
+.cz-toc a{position:relative;display:block;padding:7px 10px;border-radius:var(--r-btn);color:var(--ink-2);font-size:14px;line-height:19px;font-weight:500;text-decoration:none}
+.cz-toc ol ol a{font-size:13px;font-weight:400;color:var(--muted);padding:5px 10px}
+.cz-toc a:hover{background:var(--inset);color:var(--ink)}
+.cz-toc a[aria-current="true"]{background:var(--accent-tint);color:var(--ink);font-weight:600}
+.cz-toc a[aria-current="true"]::before{content:"";position:absolute;left:-2px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--accent-fill)}
+@media(min-width:1200px){
+  .cz-toc{position:fixed;top:96px;left:24px;width:248px;max-height:calc(100vh - 120px);overflow:auto;margin:0;padding:0;z-index:5}
+  .cz-toc__btn{width:auto}
+  .cz-toc[data-open="false"]{width:auto}
+  .cz-toc__list{border:0;background:transparent;padding:4px 0}
+  [id]{scroll-margin-top:96px}
+}
+@media(min-width:1200px) and (max-width:1340px){.cz-wrap{margin-left:300px}}
 @media(prefers-reduced-motion:reduce){.cz *{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -111,6 +132,30 @@
 <div id="site-header"></div>
 
 <main id="main">
+<nav class="cz-toc" id="cz-toc" aria-label="Mục lục">
+  <button class="cz-toc__btn" type="button" aria-expanded="true" aria-controls="cz-toc-list"><span>Mục lục</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <ol class="cz-toc__list" id="cz-toc-list">
+    <li><a href="#van-de">Vấn đề: không tìm nổi đồ của mình</a></li>
+    <li><a href="#nguyen-nhan">Nguyên nhân: gốc không nằm ở chỗ chứa</a></li>
+    <li><a href="#giai-phap">Giải pháp: ba lớp</a>
+      <ol>
+        <li><a href="#luat-ten">A. Luật tên 5 lớp</a></li>
+        <li><a href="#may-dem">B. Máy đếm</a></li>
+        <li><a href="#quy-trinh">C. Đổi tên không gãy</a></li>
+        <li><a href="#doi">Ai làm gì trong đội</a></li>
+      </ol>
+    </li>
+    <li><a href="#ket-qua">Kết quả: Before và After</a>
+      <ol><li><a href="#bai-hoc">Ba bài học</a></li></ol>
+    </li>
+    <li><a href="#mang-ve">Mang về: chạy trên kho của bạn</a>
+      <ol>
+        <li><a href="#cau-lenh">Một câu lệnh</a></li>
+        <li><a href="#nhan-goi">Nhận gói</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
 <article class="cz-wrap">
   <header class="cz-hero">
     <span class="cz-eyebrow"><a href="/blog/">Blog</a> · Chuẩn hoá dữ liệu</span>
@@ -128,7 +173,7 @@
   <div class="cz-body">
 
   <section class="cz-sec">
-    <span class="num">Vấn đề</span>
+    <span class="num" id="van-de">Vấn đề</span>
     <h2>Mình không tìm nổi đồ của chính mình</h2>
     <p>Mình điều hành 10X bằng một đội AI. Có người giữ ghế điều phối, có người quản dự án, có người lo hạ tầng, có người kiểm toán. Mỗi người là một phiên Claude Code chạy song song.</p>
     <p>Đội làm nhanh. Rất nhanh. Mỗi ngày sinh ra hàng chục file.</p>
@@ -146,7 +191,7 @@
   </section>
 
   <section class="cz-sec">
-    <span class="num">Nguyên nhân</span>
+    <span class="num" id="nguyen-nhan">Nguyên nhân</span>
     <h2>Gốc không nằm ở chỗ chứa</h2>
     <p>Phản xạ đầu tiên là mua thêm công cụ. Một app ghi chú mới. Một cách sắp thư mục mới.</p>
     <p class="cz-reframe">Không phải thiếu chỗ chứa. Mà là thiếu luật tên.</p>
@@ -160,7 +205,7 @@
   </section>
 
   <section class="cz-sec">
-    <span class="num">Giải pháp</span>
+    <span class="num" id="giai-phap">Giải pháp</span>
     <h2>Ba lớp, mỗi lớp cắt một nguyên nhân</h2>
     <p>Không có lớp nào quan trọng hơn lớp nào. Thiếu một lớp, vòng lặp quay lại.</p>
     <div class="cz-table-wrap">
@@ -174,7 +219,7 @@
       </table>
     </div>
 
-    <h3>A. Luật tên 5 lớp</h3>
+    <h3 id="luat-ten">A. Luật tên 5 lớp</h3>
     <p>Mỗi lớp một khuôn. Đọc tên là biết nó là gì, nằm ở đâu, của ai.</p>
     <div class="cz-table-wrap">
       <table>
@@ -190,10 +235,10 @@
     </div>
     <p>Một chi tiết nhỏ mà mình thích nhất: gõ <code>/OS-</code> là hiện cả họ lệnh. Không phải nhớ nữa.</p>
 
-    <h3>B. Máy đếm</h3>
+    <h3 id="may-dem">B. Máy đếm</h3>
     <p>Trước khi sửa, đếm. Lần đếm đầu tiên ra <strong>29 tên lệch</strong> ngoài danh sách miễn. Có con số rồi mới có Before. Không có số thì chỉ có cảm giác "đã làm".</p>
 
-    <h3>C. Quy trình đổi tên không gãy</h3>
+    <h3 id="quy-trinh">C. Quy trình đổi tên không gãy</h3>
     <div class="cz-steps" role="list">
       <div class="cz-step" role="listitem"><span class="n">1</span><div><b>Đếm, rồi đề xuất</b><span>Đề xuất đi kèm con số và lý do cho từng tên.</span></div></div>
       <div class="cz-step" role="listitem"><span class="n">2</span><div><b>Bảng nguồn → đích và mã băm</b><span>Lập bảng tên cũ, tên mới. Chụp mã băm của từng file trước khi đụng vào.</span></div></div>
@@ -202,7 +247,7 @@
       <div class="cz-step" role="listitem"><span class="n">5</span><div><b>Ghi sổ đã chuyển, kiểm độc lập</b><span>Mỗi file dời một dòng trong sổ. Một agent kiểm toán tự mở bằng chứng, không tin báo cáo.</span></div></div>
     </div>
 
-    <h3>Ai làm gì trong đội</h3>
+    <h3 id="doi">Ai làm gì trong đội</h3>
     <div class="cz-cast">
       <div><b>Trung Nguyên · COO</b><span>Điều phối, ký đóng dự án</span></div>
       <div><b>Chí Công · PM</b><span>Đếm, đề xuất, lập phiếu, viết biên bản</span></div>
@@ -215,7 +260,7 @@
   </section>
 
   <section class="cz-sec">
-    <span class="num">Kết quả</span>
+    <span class="num" id="ket-qua">Kết quả</span>
     <h2>Before và After</h2>
     <div class="cz-table-wrap">
       <table>
@@ -233,7 +278,7 @@
     <p>5 tên còn lại không phải làm dở. Đó là những thư mục đang có phiên khác mở. Đổi lúc này là gãy việc của người khác. Mỗi tên đã có người giữ và có hạn.</p>
     <p>Còn một thứ không đo bằng số. Cảm giác hoàn thành. Không dây dưa. Dự án đóng sớm 51 phút so với mốc mình đặt.</p>
 
-    <h3>Ba bài học mang theo</h3>
+    <h3 id="bai-hoc">Ba bài học mang theo</h3>
     <ul class="cz-arrows">
       <li><span><strong>Đếm trước, đề xuất sau.</strong> Có số 29 → 5 để báo, không chỉ "đã làm".</span></li>
       <li><span><strong>Chuẩn bị bảng nguồn → đích và mã băm trước khi xin duyệt.</strong> Duyệt xong, 4 phiếu chạy trong 14 phút.</span></li>
@@ -243,8 +288,8 @@
 
   <hr />
 
-  <section class="cz-sec" id="mang-ve">
-    <span class="num">Mang về</span>
+  <section class="cz-sec">
+    <span class="num" id="mang-ve">Mang về</span>
     <h2>Chạy trên kho của bạn</h2>
     <p>Bạn không cần đội AI như mình. Một phiên Claude Code hoặc Codex là đủ. Mình đóng quy trình thành 5 bước, AI đi từng bước, hỏi bạn trước khi đụng vào bất cứ thứ gì.</p>
     <div class="cz-steps" role="list">
@@ -255,14 +300,14 @@
       <div class="cz-step" role="listitem"><span class="n">5</span><div><b>Triển khai và kiểm</b><span>Chỉ chạy khi bạn gõ "Đồng ý". Mã băm, sổ đã chuyển, không xoá file. Đếm lại ra After.</span></div></div>
     </div>
 
-    <div class="cz-navy">
+    <div class="cz-navy" id="cau-lenh">
       <span class="lbl">Một câu lệnh</span>
       <h3>Dán vào Claude Code hoặc Codex</h3>
       <div class="cz-cmd" id="cz-cmd">Đọc file chuan-hoa-du-lieu/BAT-DAU.md và chạy quy trình chuẩn hoá dữ liệu cho thư mục này, từng bước một. Không đổi tên, không dời, không xoá gì khi tôi chưa gõ "Đồng ý".<button class="cz-copy" type="button" id="cz-copy">Chép câu lệnh</button></div>
       <p>Câu lệnh cần gói <code>chuan-hoa-du-lieu</code> nằm trong thư mục bạn mở. Giải nén gói vào đó trước.</p>
     </div>
 
-    <div class="cz-get">
+    <div class="cz-get" id="nhan-goi">
       <h3>Nhận gói chuẩn hoá dữ liệu</h3>
       <p>Trong gói: quy trình 5 bước cho AI đọc, 6 skill, máy đếm tên lệch, máy đổi tên an toàn và luật tên mẫu 5 lớp. Chạy trên macOS, Windows, Linux. Để lại email, gói gửi về hộp thư của bạn cùng Thư Khai Phóng mỗi sáng thứ Bảy.</p>
       <div class="x10-capture"></div>
@@ -288,6 +333,26 @@
     var t=document.getElementById('cz-cmd').firstChild.textContent.trim();
     navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép câu lệnh';},2000);});
   });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('cz-toc'); if(!nav)return;
+  var btn=nav.querySelector('.cz-toc__btn');
+  var wide=window.matchMedia('(min-width:1200px)');
+  function setOpen(o){nav.setAttribute('data-open',o?'true':'false');btn.setAttribute('aria-expanded',o?'true':'false');}
+  setOpen(wide.matches);
+  if(wide.addEventListener)wide.addEventListener('change',function(e){setOpen(e.matches);});
+  btn.addEventListener('click',function(){setOpen(nav.getAttribute('data-open')!=='true');});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)setOpen(false);});});
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function spy(){
+    var y=window.scrollY+140, cur=0;
+    targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  window.addEventListener('scroll',spy,{passive:true}); spy();
 })();
 </script>
 </body>
