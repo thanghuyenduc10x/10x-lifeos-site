@@ -352,7 +352,18 @@
     targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
     links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   }
-  window.addEventListener('scroll',spy,{passive:true}); spy();
+  /* Mục lục cố định không được đè footer: khi footer lên tới đáy mục lục thì đẩy mục lục lên theo. */
+  var foot=document.getElementById('site-footer');
+  function clamp(){
+    if(!wide.matches||!foot){nav.style.transform='';return;}
+    var over=96+nav.offsetHeight+24-foot.getBoundingClientRect().top;
+    nav.style.transform=over>0?'translateY('+(-over)+'px)':'';
+  }
+  function onScroll(){spy();clamp();}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',clamp);
+  btn.addEventListener('click',clamp);
+  onScroll();
 })();
 </script>
 </body>
