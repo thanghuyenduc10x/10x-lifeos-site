@@ -19,351 +19,756 @@
 <meta name="twitter:image" content="https://10x-lifeos.com/blog/chuan-hoa-du-lieu/assets/og-cover.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
 <script src="/ga.js"></script>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* Bộ nhận diện 10X (10X BizOS Design System, tokens v4). Biến đặt trong .cz, không định nghĩa lại :root của site. */
-.cz{--bg:#faf8f4;--card:#fff;--inset:#f4f2ee;--line:#e0e3e8;--border:#d5d9e0;--control:#868c98;--ink:#0f1729;--ink-2:#1e2a44;--muted:#5d6370;--navy:#0f1729;--on-navy:#eef1f6;--on-navy-muted:#a9b2c3;--accent:#a84f20;--accent-hover:#8f421a;--accent-fill:#c96028;--accent-soft:#f6e6da;--accent-tint:#fbefe8;--accent-on-navy:#e89060;--ok:#2c7349;--ok-bg:#e2f0e6;--warn:#7a5000;--warn-bg:#fbefd5;--danger:#b3261e;--danger-bg:#fdecea;--serif:Fraunces,Georgia,serif;--sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r-btn:6px;--r-card:8px;--shadow:0 1px 2px rgba(15,23,41,.05)}
-.cz{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.cz *,.cz *::before,.cz *::after{box-sizing:border-box}
-.cz img{max-width:100%;height:auto;display:block}
-.cz a{color:var(--accent)}
-.cz a:hover{color:var(--accent-hover)}
-.cz :is(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cz .skip{position:absolute;left:-9999px;top:8px;background:var(--card);color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-btn);z-index:100}
-.cz .skip:focus{left:12px}
-.cz-wrap{max-width:760px;margin:0 auto;padding:0 16px}
-@media(min-width:960px){.cz-wrap{padding:0 28px}}
-.cz-hero{padding:40px 0 8px}
-.cz-brand{display:inline-flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none}
-.cz-brand img{width:38px;height:38px}
-.cz-brand b{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.cz-brand i{color:var(--accent);font-style:normal}
-.cz-eyebrow{display:block;margin:8px 0 0;font-size:12px;font-weight:600;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.cz-eyebrow a{color:var(--muted);text-decoration:none}
-.cz h1{margin:12px 0 16px;font-family:var(--serif);font-weight:400;font-size:44px;line-height:52px;letter-spacing:-.02em;text-wrap:balance}
-@media(max-width:599px){.cz h1{font-size:32px;line-height:38px}}
-.cz-lead{margin:0;font-size:19px;line-height:30px;color:var(--ink-2)}
-.cz-by{margin-top:18px;font-size:13px;color:var(--muted)}
-.cz-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:28px 0 8px}
-.cz-stat{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:var(--r-card);background:var(--inset)}
-.cz-stat b{font-family:var(--serif);font-weight:400;font-size:28px;line-height:32px}
-.cz-stat span{font-size:13px;line-height:19px;color:var(--muted)}
-.cz-body{font-size:18px;line-height:30px;color:var(--ink);padding-bottom:24px}
-.cz-body p{margin:0 0 1.1em}
-.cz-body hr{border:0;border-top:1px solid var(--line);margin:40px 0}
-.cz-sec{margin:44px 0 0}
-.cz-sec .num{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.cz h2{margin:6px 0 16px;font-family:var(--serif);font-weight:400;font-size:28px;line-height:34px;letter-spacing:-.015em}
-.cz h3{margin:28px 0 10px;font-size:17px;font-weight:600;line-height:24px}
-.cz-quote{margin:24px 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent-fill);border-radius:var(--r-card);font-size:17px;line-height:28px;color:var(--ink-2)}
-.cz-quote cite{display:block;margin-top:8px;font-size:13px;font-style:normal;color:var(--muted)}
-.cz-reframe{margin:28px 0;font-family:var(--serif);font-size:24px;line-height:32px;color:var(--ink)}
-.cz-arrows{list-style:none;margin:0 0 1.2em;padding:0;display:grid;gap:10px}
-.cz-arrows li{display:flex;gap:10px}
-.cz-arrows li::before{content:"→";color:var(--accent);font-weight:600;flex:none}
-.cz-table-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
-.cz table{width:100%;border-collapse:collapse;font-size:15px;line-height:22px}
-.cz th{padding:12px 14px;text-align:left;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
-.cz td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.cz tr:last-child td{border-bottom:0}
-.cz code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:4px}
-.cz-steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:8px}
-.cz-step{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow)}
-.cz-step .n{display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--accent-tint);color:var(--accent-hover);font-weight:600;font-size:15px}
-.cz-step b{display:block;font-size:16px;font-weight:600;line-height:22px}
-.cz-step span{display:block;font-size:15px;line-height:22px;color:var(--ink-2)}
-.cz-chip{display:inline-block;padding:3px 10px;font-size:12px;font-weight:600;line-height:16px;border-radius:999px;background:var(--inset);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
-.cz-chip--ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.cz-chip--warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
-.cz-navy{margin:28px 0;padding:24px;border-radius:var(--r-card);background:var(--navy);color:var(--on-navy)}
-.cz-navy .lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-muted)}
-.cz-navy h3{margin:8px 0 12px;color:var(--on-navy);font-size:19px}
-.cz-cmd{position:relative;margin:12px 0 0;padding:16px 16px 56px;background:#18223a;border-radius:var(--r-btn);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;line-height:24px;color:var(--on-navy);white-space:pre-wrap}
-.cz-copy{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 16px;border:1px solid var(--accent);border-radius:var(--r-btn);background:var(--accent);color:#fff;font:inherit;font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer}
-.cz-copy:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.cz-navy code{background:#18223a;color:var(--on-navy)}
-.cz-navy p{margin:12px 0 0;font-size:15px;line-height:22px;color:var(--on-navy-muted)}
-.cz-get{margin:28px 0;padding:20px;background:var(--accent-soft);border:2px solid var(--accent);border-radius:var(--r-card)}
-.cz-get h3{margin:0 0 8px;font-size:19px}
-.cz-get p{margin:0 0 12px;font-size:16px;line-height:24px;color:var(--ink-2)}
-.cz-cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:16px 0 20px}
-.cz-cast div{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);font-size:15px;line-height:21px}
-.cz-cast b{display:block;font-weight:600}
-.cz-cast span{color:var(--muted);font-size:13px}
-.cz-end{margin:40px 0 56px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--serif);font-size:24px;line-height:32px}
-.cz .lang-en{display:none}
-.cz .x10cap{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px;max-width:none;box-shadow:var(--shadow)}
-.cz .x10cap .cap-label,.cz .x10cap h3{display:none}
-.cz .x10cap .cap-promise{font-size:15px;line-height:22px;color:var(--ink-2);margin:0 0 12px}
-.cz .x10cap input[type=email]{min-height:44px;padding:10px 12px;border:1px solid var(--control);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font-size:16px}
-.cz .x10cap button{min-height:44px;padding:0 18px;border-radius:var(--r-btn);border:1px solid var(--accent);background:var(--accent);color:#fff;font-family:var(--sans);font-weight:600;font-size:15px;transform:none}
-.cz .x10cap button:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:none}
-.cz .x10cap .cap-proof{font-size:13px;color:var(--muted);margin:0 0 4px}
-.cz .x10cap .cap-consent{font-size:12px;line-height:18px;color:var(--muted);margin:0}
-.cz .x10cap .cap-consent a,.cz .x10cap .cap-fallback a{color:var(--accent)}
-.cz .x10cap .cap-fallback{color:var(--ink-2)}
-.cz-toc{margin:0 auto;max-width:760px;padding:16px 16px 0}
-.cz-toc__btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.cz-toc__btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(90deg)}
-.cz-toc[data-open="false"] .cz-toc__btn svg{transform:rotate(-90deg)}
-.cz-toc[data-open="false"] .cz-toc__list{display:none}
-.cz-toc__list,.cz-toc__list ol{list-style:none;margin:0;padding:0}
-.cz-toc__list{margin-top:8px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
-.cz-toc__list ol{padding-left:14px}
-.cz-toc a{position:relative;display:block;padding:7px 10px;border-radius:var(--r-btn);color:var(--ink-2);font-size:14px;line-height:19px;font-weight:500;text-decoration:none}
-.cz-toc ol ol a{font-size:13px;font-weight:400;color:var(--muted);padding:5px 10px}
-.cz-toc a:hover{background:var(--inset);color:var(--ink)}
-.cz-toc a[aria-current="true"]{background:var(--accent-tint);color:var(--ink);font-weight:600}
-.cz-toc a[aria-current="true"]::before{content:"";position:absolute;left:-2px;top:50%;width:5px;height:5px;margin-top:-2px;border-radius:50%;background:var(--accent-fill)}
-@media(min-width:1200px){
-  .cz-toc{position:fixed;top:96px;left:24px;width:248px;max-height:calc(100vh - 120px);overflow:auto;margin:0;padding:0;z-index:5}
-  .cz-toc__btn{width:auto}
-  .cz-toc[data-open="false"]{width:auto}
-  .cz-toc__list{border:0;background:transparent;padding:4px 0}
-  [id]{scroll-margin-top:96px}
+:root{
+  --bg:#faf8f4; --card:#fff; --line:#e0e3e8; --line-2:#eceae4; --ink:#0f1729; --ink-2:#2b3242; --muted:#5d6370;
+  --accent:#a84f20; --accent-hover:#8f421a; --mark:#c96028; --accent-soft:#f6ece5;
+  --ok:#2c7349; --ok-bg:#e2f0e6; --navy:#0f1729;
+  --serif:"Fraunces",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-card:8px; --r-btn:6px; --shadow:0 1px 2px rgba(15,23,41,.04),0 8px 24px rgba(15,23,41,.06);
 }
-@media(min-width:1200px) and (max-width:1340px){.cz-wrap{margin-left:300px}}
-@media(prefers-reduced-motion:reduce){.cz *{transition:none!important;animation:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:28px;font-weight:400;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,table{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--accent)}
+a:hover{color:var(--accent-hover)}
+img{max-width:100%;height:auto;display:block}
+code,.mono{font-family:var(--mono);font-size:15px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--card);color:var(--ink);padding:8px 16px;border:1px solid var(--line);border-radius:var(--r-btn)}
+.skip:focus{left:12px}
+.wrap{max-width:1264px;margin:0 auto;padding:0 32px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic .hl{stroke:var(--mark)}
+
+/* ---------- Thanh trên ---------- */
+.hd{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(8px)}
+.hd .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:44px}
+.brand img{width:38px;height:38px}
+.brand .t{display:flex;flex-direction:column;line-height:20px}
+.brand b{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand b i{font-style:normal;color:var(--accent)}
+.brand small{font-size:13px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--accent)}
+.nav a[aria-current="page"]{color:var(--ink)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--mark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-btn);background:var(--accent);color:#fff;border:1px solid var(--accent);font-family:var(--sans);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.hd .btn{margin-left:12px}
+.nav a.btn,.nav a.btn:hover{color:#fff;padding:0 20px}
+.menu-btn{display:none}
+@media (max-width:959px){
+  .hd .wrap{gap:12px;height:64px}
+  .nav,.hd .btn{display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--card);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+  .hd.open .nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px;margin:0}
+  .hd.open .nav a{padding:0 4px;border-bottom:1px solid var(--line-2)}
+  .hd.open .nav a[aria-current="page"]::after{left:auto;right:8px;top:50%;bottom:auto;margin-top:-2px}
+  .hd.open .nav .btn{display:flex;margin:12px 0 0;border-bottom:0;color:#fff}
+}
+@media (max-width:480px){.wrap{padding:0 16px}.brand small{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:32px 0 40px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:start}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kicker a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:24px}
+.kicker a:hover{color:var(--accent)}
+.kicker .tag{color:var(--accent);background:var(--accent-soft);padding:0 8px;border-radius:4px;line-height:24px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:52px;letter-spacing:-.015em;margin:16px 0 16px}
+.hero .lead{font-size:19px;line-height:28px;color:var(--ink-2)}
+.brief{margin:24px 0 28px;border-top:1px solid var(--line)}
+.brief div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.brief dt{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);line-height:24px}
+.brief dd{font-size:15px;line-height:24px;color:var(--ink-2)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.link-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none}
+.link-cta:hover{color:var(--accent)}
+.link-cta .ic{width:16px;height:16px}
+.by{display:flex;align-items:center;gap:12px;margin-top:24px;font-size:14px;color:var(--muted);line-height:20px}
+.av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);flex:none}
+
+/* Bảng điều khiển */
+.dash{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:#fcfbf8}
+.dash-top .l{display:flex;align-items:center;gap:12px;min-width:0}
+.dots{display:flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dash-top .ttl{font-size:14px;font-weight:600;white-space:nowrap}
+.dash-top .mono{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:0 8px;border-radius:4px;font-size:13px;font-weight:600;line-height:24px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.bad{background:var(--accent-soft);color:var(--accent)}
+.chart{padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.chart-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.chart-h .lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chart-h .big{font-family:var(--serif);font-size:48px;line-height:52px;margin-top:4px;letter-spacing:-.02em}
+.chart-h .big span{color:var(--muted);font-size:32px;padding:0 8px}
+.chart-h .big b{font-weight:400;color:var(--accent)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);line-height:20px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:2px;background:#c9cdd4}
+.legend i.a{background:var(--accent)}
+.plot{position:relative;height:200px;margin:20px 0 0 32px;border-left:1px solid var(--line)}
+.plot .g{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.plot .g span{position:absolute;left:-32px;top:-12px;width:24px;text-align:right;font-size:13px;color:var(--muted);line-height:24px}
+.plot .g.z{border-top:1px solid #c9cdd4}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;padding:0 24px}
+.bc{position:relative;width:30%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bc .col{width:100%;border-radius:4px 4px 0 0;background:#c9cdd4;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.bc.a .col{background:var(--accent);animation-delay:.25s}
+.bc .v{font-family:var(--serif);font-size:28px;line-height:36px;margin-bottom:4px}
+.bc.a .v{color:var(--accent)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.xlab{display:flex;justify-content:space-around;margin-left:32px;padding:8px 24px 0;font-size:13px;color:var(--muted);line-height:20px}
+.xlab span{width:30%;text-align:center}
+.xlab b{color:var(--ink);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.kpi div{padding:16px 20px;border-left:1px solid var(--line)}
+.kpi div:first-child{border-left:0}
+.kpi b{display:flex;align-items:baseline;font-family:var(--serif);font-weight:400;font-size:36px;line-height:44px;letter-spacing:-.02em}
+.kpi b small{font-family:var(--sans);font-size:15px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.kpi span{display:block;font-size:13px;line-height:20px;color:var(--muted);margin-top:4px}
+.track{padding:16px 20px 20px}
+.track .lbl{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:24px}
+.track .lbl .pill{text-transform:none;letter-spacing:0}
+.track ol{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.track li{border-top:4px solid var(--accent);padding-top:8px;font-size:13px;line-height:20px;color:var(--ink-2)}
+.track li b{display:block;font-weight:600;color:var(--ink)}
+.dash-note{display:flex;gap:12px;align-items:flex-start;padding:12px 20px;background:#fcfbf8;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
+.dash-note .ic{width:16px;height:16px;margin-top:2px;color:var(--ink-2)}
+
+/* ---------- Thân bài 2 cột ---------- */
+.body{padding:40px 0 24px}
+.body .wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:64px;align-items:start}
+.side{grid-column:2;grid-row:1;position:sticky;top:96px}
+.main{grid-column:1;grid-row:1;max-width:720px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
+.sum h2{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:20px}
+.sum dl{margin-top:8px}
+.sum dl div{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.sum dl div:last-child{border-bottom:0;padding-bottom:0}
+.sum dt{font-size:13px;color:var(--muted);line-height:20px}
+.sum dd{font-size:14px;line-height:20px;color:var(--ink);font-weight:500}
+.sum dd .n{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--accent)}
+.toc{margin-top:16px;padding:0 4px}
+.toc summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary .ic{width:16px;height:16px;transition:transform .2s}
+.toc[open] summary .ic{transform:rotate(180deg)}
+.toc ol{border-left:1px solid var(--line)}
+.toc a{display:block;padding:4px 0 4px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:20px;color:var(--ink-2);text-decoration:none}
+.toc a.sub{padding-left:28px;color:var(--muted)}
+.toc a:hover{color:var(--accent)}
+.toc a[aria-current="true"]{border-left-color:var(--accent);color:var(--accent);font-weight:500}
+
+.sec{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0;margin-bottom:0}
+.ch{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ch .n{font-family:var(--serif);font-size:20px;letter-spacing:0;color:var(--accent);font-weight:400}
+.ch::after{content:"";flex:1;height:1px;background:var(--line)}
+.main h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:44px;letter-spacing:-.01em;margin:20px 0 16px}
+.main h3{font-family:var(--sans);font-weight:600;font-size:21px;line-height:28px;margin:32px 0 12px;display:flex;align-items:baseline;gap:12px}
+.main h3 .k{font-family:var(--serif);font-weight:400;color:var(--accent);font-size:24px}
+.main p{margin:0 0 16px;max-width:680px;color:var(--ink-2)}
+.main p strong{color:var(--ink)}
+.quote{margin:24px 0;padding:4px 0 4px 24px;border-left:2px solid var(--accent);font-family:var(--serif);font-size:22px;line-height:32px;color:var(--ink)}
+.quote cite{display:block;margin-top:12px;font-family:var(--sans);font-style:normal;font-size:14px;line-height:20px;color:var(--muted)}
+.layers{margin:24px 0;border-top:1px solid var(--line)}
+.layers li{display:grid;grid-template-columns:136px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.layers .k{font-size:14px;font-weight:600;color:var(--ink)}
+.layers .v{display:flex;flex-wrap:wrap;gap:8px}
+.layers code{font-size:14px;line-height:20px;padding:4px 8px;border-radius:4px;background:var(--card);border:1px solid var(--line);color:var(--ink-2);text-decoration:line-through;text-decoration-color:rgba(168,79,32,.55)}
+.reframe{margin:24px 0!important;font-family:var(--serif);font-size:28px!important;line-height:36px!important;color:var(--ink)!important}
+.reframe em{font-style:normal;color:var(--accent)}
+
+/* Vòng nguyên nhân */
+.loop{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.loop ol{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:l}
+.loop li{position:relative;padding-top:16px;border-top:2px solid var(--line)}
+.loop li.root{border-top-color:var(--accent)}
+.loop li .t{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.loop li.root .t{color:var(--accent)}
+.loop li b{display:block;font-weight:600;font-size:17px;margin:4px 0 4px}
+.loop li span.d{display:block;font-size:14px;line-height:20px;color:var(--muted)}
+.loop li:not(:last-child)::after{content:"";position:absolute;top:-6px;right:-18px;width:10px;height:10px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg)}
+.loop .back{margin:20px 0 0;display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:14px;line-height:20px;color:var(--ink-2)}
+.loop .back .ic{color:var(--ink-2)}
+
+/* Ba lớp */
+.fix{margin:24px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fix a{display:block;padding-top:16px;border-top:2px solid var(--ink);color:var(--ink);text-decoration:none}
+.fix a:hover b{color:var(--accent)}
+.fix .ic{width:24px;height:24px;color:var(--ink)}
+.fix .cut{display:block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fix b{display:block;font-weight:600;font-size:17px;margin:4px 0}
+.fix span.d{display:block;font-size:14px;line-height:20px;color:var(--muted)}
+.anat{margin:20px 0;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;font-family:var(--mono);font-size:20px;line-height:28px}
+.anat .sg{display:flex;flex-direction:column;gap:8px}
+.anat .sg span{padding:4px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.anat .sg.b span{background:#eef0f3;color:var(--ink)}
+.anat small{font-family:var(--sans);font-size:13px;line-height:20px;color:var(--muted);padding-left:8px;border-left:2px solid var(--line)}
+.anat .hy{padding:4px 0;color:var(--muted)}
+.tbl{margin:20px 0;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card)}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;line-height:24px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--line);background:#fcfbf8}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.tbl code{font-size:14px}
+.term{margin:20px 0;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);overflow:hidden}
+.term .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);background:#fcfbf8;font-size:13px;color:var(--muted);line-height:24px}
+.term pre{margin:0;padding:16px;font-family:var(--mono);font-size:15px;line-height:24px;color:var(--ink-2);white-space:pre-wrap}
+.term pre b{color:var(--accent);font-weight:600}
+.term pre .dim{color:var(--muted)}
+
+/* Dòng thời gian */
+.tl{margin:24px 0;position:relative}
+.tl li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;padding-bottom:24px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--accent);font-family:var(--serif);font-size:18px;color:var(--accent)}
+.tl .c{padding-top:8px}
+.tl b{display:block;font-weight:600;font-size:17px;line-height:24px}
+.tl span{display:block;font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
+.tl .gate{display:inline-flex;margin-top:8px}
+
+/* Đội */
+.cast{margin:24px 0;border-top:1px solid var(--line)}
+.cast li{display:grid;grid-template-columns:32px 220px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cast b{font-weight:600;font-size:15px}
+.cast span.d{font-size:15px;color:var(--muted);line-height:24px}
+.cast li.me .av{background:var(--accent);border-color:var(--accent);color:#fff}
+.callout{margin:24px 0;padding:20px 24px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r-card)}
+.callout .h{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);line-height:20px}
+.callout p{margin:8px 0 0!important}
+
+/* Trước / Sau tương tác */
+.ba{margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.ba-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#fcfbf8}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:var(--r-btn);background:var(--bg);gap:4px}
+.seg button{min-height:44px;min-width:88px;padding:0 16px;border:0;border-radius:4px;background:transparent;font:600 15px var(--sans);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,41,.12)}
+.seg button[aria-pressed="true"][data-v="sau"]{color:var(--accent)}
+.ba-count{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--muted)}
+.ba-count b{font-family:var(--serif);font-weight:400;font-size:32px;line-height:36px;color:var(--ink)}
+.ba-count b.a{color:var(--accent)}
+.ba-meter{height:8px;margin:0 20px;background:var(--line-2);border-radius:4px;overflow:hidden}
+.ba-meter i{display:block;height:100%;width:100%;background:#c9cdd4;border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1),background .3s}
+.ba[data-v="sau"] .ba-meter i{width:17.2%;background:var(--accent)}
+.ba-meter-wrap{padding:16px 0 4px}
+.ba-meter-cap{display:flex;justify-content:space-between;padding:8px 20px 0;font-size:13px;color:var(--muted);line-height:20px}
+.ba-list li{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:12px 20px;border-top:1px solid var(--line-2)}
+.ba-list .k{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ba-list .nm{font-family:var(--mono);font-size:15px;line-height:24px;color:var(--ink);overflow-wrap:anywhere}
+.ba-list .nm.p{font-family:var(--sans);font-weight:500}
+.ba-list .s{display:inline-flex;align-items:center;gap:8px}
+.ba-list .old{color:var(--muted)}
+.js .ba[data-v="truoc"] .new,.js .ba[data-v="sau"] .old{display:none}
+.ba .new{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ba .ba-foot{margin:0;max-width:none;padding:12px 20px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted)}
+html:not(.js) .seg{display:none}
+
+.stats{margin:24px 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stats div{padding:16px 20px 16px 0}
+.stats div+div{padding-left:20px;border-left:1px solid var(--line)}
+.stats b{display:flex;align-items:baseline;font-family:var(--serif);font-weight:400;font-size:44px;line-height:52px;letter-spacing:-.02em}
+.stats b small{font-family:var(--sans);font-size:16px;color:var(--muted);margin-left:4px;letter-spacing:0}
+.stats span{display:block;font-size:14px;line-height:20px;color:var(--muted);margin-top:4px}
+.lessons{margin:20px 0;counter-reset:ls}
+.lessons li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.lessons li:last-child{border-bottom:1px solid var(--line)}
+.lessons .n{font-family:var(--serif);font-size:36px;line-height:40px;color:var(--accent)}
+.lessons b{display:block;font-weight:600;font-size:17px;line-height:24px}
+.lessons span{display:block;font-size:15px;line-height:24px;color:var(--muted);margin-top:4px}
+
+/* Mang về */
+.steps{margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.steps li{padding-top:12px;border-top:2px solid var(--line)}
+.steps li:first-child{border-top-color:var(--accent)}
+.steps .n{font-family:var(--serif);font-size:20px;color:var(--accent);line-height:28px}
+.steps b{display:block;font-weight:600;font-size:15px;line-height:24px}
+.steps span{display:block;font-size:14px;line-height:20px;color:var(--muted);margin-top:4px}
+.navy{margin:32px 0 24px;background:var(--navy);color:#e6e8ee;border-radius:var(--r-card);padding:28px}
+.navy .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#f0b48f}
+.navy h3{margin:8px 0 16px!important;color:#fff;font-family:var(--serif)!important;font-weight:400!important;font-size:28px!important;line-height:36px!important}
+.cmd{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-btn);padding:16px;font-family:var(--mono);font-size:15px;line-height:24px;color:#fff}
+.cmd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.cmd-row p{margin:0!important;color:#c3c8d3!important;font-size:14px;line-height:20px}
+.cmd-row code{color:#fff;font-size:14px}
+.copy{min-height:44px}
+.get{margin-top:24px;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card)}
+.get h3{margin:0 0 8px!important}
+.get p{font-size:15px;line-height:24px}
+.main .end{margin:0;padding:32px 0 0;font-family:var(--serif);font-size:26px;line-height:36px;color:var(--ink);max-width:680px}
+
+/* Hộp nhận gói dùng chung: đưa về bộ nhận diện sáng */
+.x10cap .lang-en{display:none}
+html[data-lang="en"] .x10cap .lang-en{display:inline}html[data-lang="en"] .x10cap .lang-vi{display:none}
+.x10cap{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:var(--r-card)!important;padding:16px!important;max-width:none!important;box-shadow:none!important}
+.x10cap .cap-label,.x10cap h3{display:none!important}
+.x10cap .cap-promise{font-size:15px!important;line-height:24px!important;color:var(--ink-2)!important;margin:0 0 12px!important}
+.x10cap form{gap:8px!important;margin-bottom:8px!important}
+.x10cap input[type=email]{min-height:44px;padding:8px 12px!important;border:1px solid #8a909c!important;border-radius:var(--r-btn)!important;background:var(--card)!important;color:var(--ink)!important;font-size:16px!important}
+.x10cap button{min-height:44px;padding:0 20px!important;border-radius:var(--r-btn)!important;border:1px solid var(--accent)!important;background:var(--accent)!important;color:#fff!important;font-family:var(--sans)!important;font-weight:600!important;font-size:15px!important;transform:none!important}
+.x10cap button:hover{background:var(--accent-hover)!important}
+.x10cap .cap-proof{font-size:13px!important;color:var(--muted)!important;margin:0 0 4px!important}
+.x10cap .cap-consent{font-size:13px!important;line-height:20px!important;color:var(--muted)!important;margin:0!important}
+.x10cap .cap-consent a,.x10cap .cap-fallback a{color:var(--accent)!important}
+.x10cap .cap-fallback{color:var(--ink-2)!important;padding:8px 0!important}
+
+/* Footer chung: chỉ chỉnh cỡ chữ, khoảng cách và vùng chạm cho qua cổng QA, giữ nguyên giao diện */
+.x10f{margin-top:48px!important}
+.x10f__divider{gap:16px!important}
+.x10f__main{padding:32px 0!important;gap:32px!important}
+.x10f__mark{margin-bottom:16px!important}
+.x10f__motto,.x10f__col h4,.x10f__bar .right{font-size:13px!important}
+.x10f__motto{margin-bottom:12px!important}
+.x10f__social{gap:12px!important;margin-top:16px!important}
+.x10f__social a{width:44px!important;height:44px!important}
+.x10f__col li{margin-bottom:8px!important}
+.x10f__col li a{gap:12px!important;min-height:36px}
+.x10f__col li[style]{opacity:1!important;color:#8888c0}
+.x10f__bar{padding:24px 0 40px!important}
+.x10f__bar a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:959px){.x10f__col li a{min-height:44px}.x10f__col li{margin-bottom:4px!important}}
+
+/* ---------- Đáp ứng ---------- */
+@media (max-width:1199px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .body .wrap{grid-template-columns:minmax(0,1fr) 280px;gap:48px}
+}
+@media (max-width:959px){
+  .body .wrap{grid-template-columns:1fr;gap:32px}
+  .side{grid-column:1;grid-row:auto;position:static}
+  .main{grid-row:auto}
+  .toc{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:0 16px}
+  .toc[open]{padding-bottom:12px}
+  .toc a{min-height:44px;display:flex;align-items:center}
+}
+@media (max-width:720px){
+  .hero{padding:24px 0 40px}
+  .kicker a{min-height:44px;min-width:44px}
+  .kicker > span[aria-hidden]{display:none}
+  .hero h1{font-size:32px;line-height:40px}
+  .lead{font-size:17px}
+  .brief div{grid-template-columns:1fr;gap:4px}
+  .chart{padding:16px}
+  .chart-h{flex-direction:column;align-items:flex-start;gap:8px}
+  .chart-h .big{font-size:40px;line-height:44px}
+  .plot{height:160px}
+  .kpi{grid-template-columns:1fr 1fr}
+  .kpi div:nth-child(3){border-left:0}
+  .kpi div:nth-child(n+3){border-top:1px solid var(--line)}
+  .kpi div{padding:12px 16px}
+  .kpi b{font-size:32px;line-height:40px}
+  .track ol{grid-template-columns:1fr;gap:0}
+  .track li{border-top:0;border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin-bottom:8px}
+  .track li b{display:inline;margin-right:8px}
+  .dash-top .mono{display:none}
+  .main h2{font-size:30px;line-height:36px}
+  .reframe{font-size:24px!important;line-height:32px!important}
+  .quote{font-size:19px;line-height:28px;padding-left:16px}
+  .layers li{grid-template-columns:1fr;gap:8px}
+  .loop{padding:20px}
+  .loop ol{grid-template-columns:1fr;gap:20px}
+  .loop li:not(:last-child)::after{top:auto;bottom:-16px;right:auto;left:8px;transform:rotate(135deg)}
+  .fix{grid-template-columns:1fr;gap:20px}
+  .anat{font-size:16px;padding:16px}
+  .cast li{grid-template-columns:32px 1fr;gap:4px 12px}
+  .cast span.d{grid-column:2}
+  .ba-h{padding:12px 16px}
+  .ba-list li{grid-template-columns:1fr auto;gap:4px 12px;padding:12px 16px}
+  .ba-list .k{grid-column:1/-1}
+  .stats{grid-template-columns:1fr}
+  .stats div,.stats div+div{padding:12px 0;border-left:0;border-top:1px solid var(--line)}
+  .stats div:first-child{border-top:0}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .navy{padding:20px}
+  .navy h3{font-size:24px!important;line-height:32px!important}
+  .end{font-size:22px;line-height:32px}
+}
+
+/* Mượn C: chương số La Mã, chữ hoa đầu, hình 29 tờ */
+.chx{display:flex;align-items:flex-end;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.chx-num{font-family:var(--serif);font-weight:400;font-size:88px;line-height:72px;letter-spacing:-.04em;color:var(--ink)}
+.main .chx-kick{margin:0;padding-bottom:4px;font-size:13px;font-weight:600;line-height:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.main .drop::first-letter{float:left;margin:8px 12px 0 0;font-family:var(--serif);font-weight:400;font-size:76px;line-height:60px;color:var(--accent)}
+.main .drop::after{content:"";display:block;clear:both}
+.papers{margin:24px 0;display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.papers .pp{padding:20px 0}
+.papers .pp.a{padding-left:8px}
+.papers .lbl{display:block;font-size:13px;font-weight:600;line-height:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.papers .a .lbl{color:var(--accent)}
+.papers .big{display:block;font-family:var(--serif);font-weight:400;font-size:96px;line-height:88px;letter-spacing:-.05em;color:var(--ink)}
+.papers .b .big{color:var(--muted)}
+.papers .cap{display:block;font-size:15px;line-height:24px;color:var(--ink-2)}
+.papers img{display:block;margin-top:12px;width:100%;height:auto}
+.papers .mid{display:grid;place-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.papers .mid svg{width:28px;height:28px;fill:none;stroke:var(--mark);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){
+  .chx-num{font-size:64px;line-height:52px}
+  .main .drop::first-letter{font-size:60px;line-height:48px}
+  .papers{grid-template-columns:1fr}
+  .papers .mid{border:0;border-top:1px solid var(--line);height:48px}
+  .papers .mid svg{transform:rotate(90deg)}
+  .papers .pp.a{padding-left:0}
+  .papers .big{font-size:72px;line-height:64px}
+}
 </style>
 </head>
-<body class="cz">
+<body>
 <a class="skip" href="#main">Bỏ qua, tới bài viết</a>
-<div id="site-header"></div>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="10X Life OS, về trang chủ"><img src="/blog/chuan-hoa-du-lieu/assets/logo-la-ban-cay-navy.png" alt="" width="38" height="38"><span class="t"><b>10X <i>Life OS</i></b><small>Khai Phóng · Trở thành 1 · Trở về 0</small></span></a>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <a href="/#community">Cộng đồng</a>
+      <a href="/#tiers">Lộ trình</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/chep-loi/">Chép Lời</a>
+      <a href="/coach-thang/">Về Coach</a>
+      <a class="btn" href="/#resources">Khai phóng ngay</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16"/><path class="hl" d="M4 17h10"/></svg>Menu</button>
+  </div>
+</header>
 
 <main id="main">
-<nav class="cz-toc" id="cz-toc" aria-label="Mục lục">
-  <button class="cz-toc__btn" type="button" aria-expanded="true" aria-controls="cz-toc-list"><span>Mục lục</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <ol class="cz-toc__list" id="cz-toc-list">
-    <li><a href="#van-de">Vấn đề: không tìm nổi đồ của mình</a></li>
-    <li><a href="#nguyen-nhan">Nguyên nhân: gốc không nằm ở chỗ chứa</a></li>
-    <li><a href="#giai-phap">Giải pháp: ba lớp</a>
-      <ol>
-        <li><a href="#luat-ten">A. Luật tên 5 lớp</a></li>
-        <li><a href="#may-dem">B. Máy đếm</a></li>
-        <li><a href="#quy-trinh">C. Đổi tên không gãy</a></li>
-        <li><a href="#doi">Ai làm gì trong đội</a></li>
-      </ol>
-    </li>
-    <li><a href="#ket-qua">Kết quả: Before và After</a>
-      <ol><li><a href="#bai-hoc">Ba bài học</a></li></ol>
-    </li>
-    <li><a href="#mang-ve">Mang về: chạy trên kho của bạn</a>
-      <ol>
-        <li><a href="#cau-lenh">Một câu lệnh</a></li>
-        <li><a href="#nhan-goi">Nhận gói</a></li>
-      </ol>
-    </li>
-  </ol>
-</nav>
-<article class="cz-wrap">
-  <header class="cz-hero">
-    <span class="cz-eyebrow"><a href="/blog/">Blog</a> · Chuẩn hoá dữ liệu</span>
-    <h1>Đội AI của mình đặt tên loạn xì ngầu, và đây là cách mình dọn trong 2 tiếng</h1>
-    <p class="cz-lead">Không phải thiếu chỗ chứa. Mà là thiếu luật tên. Câu chuyện một buổi tối chuẩn hoá cả kho dữ liệu, kèm 1 câu lệnh và một gói 5 bước để bạn chạy trên kho của mình.</p>
-    <p class="cz-by">Coach Thắng Huyền Đức · 30/11/2026 · 8 phút đọc</p>
-    <div class="cz-stats" role="list" aria-label="Kết quả">
-      <div class="cz-stat" role="listitem"><b>29 → 5</b><span>tên lệch, đếm bằng máy</span></div>
-      <div class="cz-stat" role="listitem"><b>650</b><span>file dời chỗ, không mất file nào</span></div>
-      <div class="cz-stat" role="listitem"><b>14 phút</b><span>cho 4 phiếu đổi tên, sau khi mình duyệt</span></div>
-      <div class="cz-stat" role="listitem"><b>2 tiếng</b><span>từ lúc chốt đích tới lúc ký đóng</span></div>
-    </div>
-  </header>
+<article>
+  <section class="hero" aria-labelledby="tieu-de">
+    <div class="wrap">
+      <div>
+        <p class="kicker"><span class="tag">Case study</span><a href="/blog/">Blog</a><span aria-hidden="true">·</span><span>Chuẩn hoá dữ liệu</span></p>
+        <h1 id="tieu-de">Đội AI của mình đặt tên loạn xì ngầu, và đây là cách mình dọn trong 2 tiếng</h1>
+        <p class="lead">Không phải thiếu chỗ chứa. Mà là thiếu luật tên.</p>
+        <dl class="brief">
+          <div><dt>Vấn đề</dt><dd>Đội AI sinh hàng chục file mỗi ngày, mỗi phiên đặt tên một kiểu. Năm lớp tên cùng loạn, mình không tìm nổi đồ của chính mình.</dd></div>
+          <div><dt>Cách làm</dt><dd>Ba lớp: luật tên 5 lớp, máy đếm tên lệch, quy trình đổi tên không gãy có kiểm toán độc lập.</dd></div>
+          <div><dt>Kết quả</dt><dd>29 tên lệch còn 5. 650 file dời chỗ, không mất file nào. 2 tiếng từ lúc chốt đích tới lúc ký đóng.</dd></div>
+        </dl>
+        <div class="hero-cta">
+          <a class="btn" href="#cau-lenh">Lấy câu lệnh và gói 5 bước</a>
+          <a class="link-cta" href="#van-de">Đọc từ đầu<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path class="hl" d="M6 13l6 6 6-6"/></svg></a>
+        </div>
+        <p class="by"><span class="av" aria-hidden="true">CT</span><span>Coach Thắng Huyền Đức · 30/11/2026 · 8 phút đọc</span></p>
+      </div>
 
-  <div class="cz-body">
-
-  <section class="cz-sec">
-    <span class="num" id="van-de">Vấn đề</span>
-    <h2>Mình không tìm nổi đồ của chính mình</h2>
-    <p>Mình điều hành 10X bằng một đội AI. Có người giữ ghế điều phối, có người quản dự án, có người lo hạ tầng, có người kiểm toán. Mỗi người là một phiên Claude Code chạy song song.</p>
-    <p>Đội làm nhanh. Rất nhanh. Mỗi ngày sinh ra hàng chục file.</p>
-    <p>Rồi tới một hôm.</p>
-    <div class="cz-quote">"Khi mình không có một cấu trúc tên chuẩn, thì lúc agent tạo ra quá nhiều file, mình không biết tìm ở đâu, cũng không biết quy hoạch như thế nào vì mỗi cái một kiểu. Lúc cần các skill thì cũng chẳng nhớ nổi nó nằm ở đâu. Riêng các tên phiên thôi là đã thấy loằng ngoằng, chẳng có cấu trúc gì cả."<cite>Mình, lúc nhận ra có vấn đề</cite></div>
-    <p>Không phải một chỗ loạn. Mà là năm lớp tên cùng loạn một lúc:</p>
-    <ul class="cz-arrows">
-      <li><span><strong>Tên phiên</strong>: kiểu "New chat", "test 3", không biết phiên nào đang làm gì.</span></li>
-      <li><span><strong>Tên thư mục</strong>: có dấu cách, có dấu tiếng Việt, gõ sai chính tả, mỗi cái một kiểu.</span></li>
-      <li><span><strong>Tên skill</strong>: lệnh gạch chéo đặt theo cảm hứng, gõ mãi không ra.</span></li>
-      <li><span><strong>Tên dự án</strong>: không biết dự án nào mở tháng nào, cái nào đã xong.</span></li>
-      <li><span><strong>Tên file</strong>: "final", "final 2", "bản mới", "(1)".</span></li>
-    </ul>
-    <p>Loạn xì ngầu hết cả lên. Lúc đó mình biết: đây là vấn đề lớn.</p>
-  </section>
-
-  <section class="cz-sec">
-    <span class="num" id="nguyen-nhan">Nguyên nhân</span>
-    <h2>Gốc không nằm ở chỗ chứa</h2>
-    <p>Phản xạ đầu tiên là mua thêm công cụ. Một app ghi chú mới. Một cách sắp thư mục mới.</p>
-    <p class="cz-reframe">Không phải thiếu chỗ chứa. Mà là thiếu luật tên.</p>
-    <p>Mình ngồi lại, lần ra ba tầng nguyên nhân. Tầng sau là hệ quả của tầng trước.</p>
-    <div class="cz-steps" role="list">
-      <div class="cz-step" role="listitem"><span class="n">1</span><div><b>Gốc: không có luật tên viết sẵn từ đầu</b><span>Mỗi phiên AI tự nghĩ ra một tên. Mà AI không nhớ phiên trước đã đặt kiểu gì. Một trăm phiên, một trăm kiểu.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">2</span><div><b>Có luật rồi, nhưng không có máy kiểm</b><span>Luật nằm trong một file. Không ai đếm. Tên sai vẫn lọt qua mỗi ngày mà không ai biết.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">3</span><div><b>Sợ đổi tên vì sợ gãy</b><span>Một thư mục có thể bị 30 tới 60 chỗ khác trỏ tới: script, skill, lịch chạy, ghi chú. Đổi tên là gãy. Thế là tên sai cứ để nguyên, rồi chồng thêm tên sai mới.</span></div></div>
-    </div>
-    <p>Hoá ra cái vòng lặp nằm ở đây. Không có luật thì tên loạn. Loạn rồi thì sợ đổi. Sợ đổi thì càng loạn.</p>
-  </section>
-
-  <section class="cz-sec">
-    <span class="num" id="giai-phap">Giải pháp</span>
-    <h2>Ba lớp, mỗi lớp cắt một nguyên nhân</h2>
-    <p>Không có lớp nào quan trọng hơn lớp nào. Thiếu một lớp, vòng lặp quay lại.</p>
-    <div class="cz-table-wrap">
-      <table>
-        <thead><tr><th>Nguyên nhân</th><th>Lớp giải pháp</th></tr></thead>
-        <tbody>
-          <tr><td>1. Không có luật tên</td><td><strong>A. Luật tên 5 lớp</strong>, viết ra một file, mọi phiên AI đọc trước khi tạo file</td></tr>
-          <tr><td>2. Không có máy kiểm</td><td><strong>B. Máy đếm tên lệch</strong>, ra một con số đo được</td></tr>
-          <tr><td>3. Sợ đổi vì sợ gãy</td><td><strong>C. Quy trình đổi tên không gãy</strong>, có mã băm, có sổ, có người kiểm độc lập</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 id="luat-ten">A. Luật tên 5 lớp</h3>
-    <p>Mỗi lớp một khuôn. Đọc tên là biết nó là gì, nằm ở đâu, của ai.</p>
-    <div class="cz-table-wrap">
-      <table>
-        <thead><tr><th>Lớp</th><th>Khuôn</th><th>Ví dụ</th></tr></thead>
-        <tbody>
-          <tr><td>Phiên</td><td><code>Tên · chức danh · việc</code></td><td>Chí Công · PM · Chuẩn hoá</td></tr>
-          <tr><td>Skill</td><td><code>/OS-Hệ-Mảng-Việc</code></td><td><code>/OS-Phien-Review</code></td></tr>
-          <tr><td>Dự án</td><td><code>YYYY-MM-Ten</code></td><td><code>2026-11-Chuan-hoa-to-chuc-du-lieu</code></td></tr>
-          <tr><td>Khu</td><td><code>NN-Ten</code></td><td><code>02-Projects</code>, <code>03-Areas</code></td></tr>
-          <tr><td>File</td><td>không dấu, không dấu cách, nối <code>-</code></td><td><code>BIEN-BAN-dong-du-an-2026-11-30.md</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Một chi tiết nhỏ mà mình thích nhất: gõ <code>/OS-</code> là hiện cả họ lệnh. Không phải nhớ nữa.</p>
-
-    <h3 id="may-dem">B. Máy đếm</h3>
-    <p>Trước khi sửa, đếm. Lần đếm đầu tiên ra <strong>29 tên lệch</strong> ngoài danh sách miễn. Có con số rồi mới có Before. Không có số thì chỉ có cảm giác "đã làm".</p>
-
-    <h3 id="quy-trinh">C. Quy trình đổi tên không gãy</h3>
-    <div class="cz-steps" role="list">
-      <div class="cz-step" role="listitem"><span class="n">1</span><div><b>Đếm, rồi đề xuất</b><span>Đề xuất đi kèm con số và lý do cho từng tên.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">2</span><div><b>Bảng nguồn → đích và mã băm</b><span>Lập bảng tên cũ, tên mới. Chụp mã băm của từng file trước khi đụng vào.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">3</span><div><b>Xin duyệt một lần</b><span>Mình đọc bảng, gõ "Đồng ý". Đợt nào từ 20 file trở lên thì hỏi lại riêng.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">4</span><div><b>Đổi tên, sửa chỗ dẫn</b><span>Chỉ sửa ở file còn đang dùng. Không sửa sổ cũ, không sửa báo cáo đã đóng. Không xoá file nào.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">5</span><div><b>Ghi sổ đã chuyển, kiểm độc lập</b><span>Mỗi file dời một dòng trong sổ. Một agent kiểm toán tự mở bằng chứng, không tin báo cáo.</span></div></div>
-    </div>
-
-    <h3 id="doi">Ai làm gì trong đội</h3>
-    <div class="cz-cast">
-      <div><b>Trung Nguyên · COO</b><span>Điều phối, ký đóng dự án</span></div>
-      <div><b>Chí Công · PM</b><span>Đếm, đề xuất, lập phiếu, viết biên bản</span></div>
-      <div><b>Kiên Cường · Hạ tầng</b><span>Đổi tên thư mục, kiểm máy chạy đêm</span></div>
-      <div><b>Đức Nhân · HRM</b><span>Giữ luật tên, sửa danh sách miễn</span></div>
-      <div><b>Minh Tâm · Kiểm toán</b><span>Băm lại, đếm lại, bắt lỗi biên bản</span></div>
-      <div><b>Mình · Coach</b><span>Chốt đích, duyệt, gõ "Đồng ý"</span></div>
-    </div>
-    <p>Chi tiết mình nhớ nhất: biên bản đóng dự án bị kiểm toán trả về hai lần. Lần đầu vì còn sót tên một doanh nghiệp khách trong hai file. Lần hai vì ghi sai số tên đã đổi. Sửa xong mới được ký. Đó mới là "xong".</p>
-  </section>
-
-  <section class="cz-sec">
-    <span class="num" id="ket-qua">Kết quả</span>
-    <h2>Before và After</h2>
-    <div class="cz-table-wrap">
-      <table>
-        <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
-        <tbody>
-          <tr><td>Tên lệch</td><td>29</td><td>5 <span class="cz-chip">có người giữ</span></td></tr>
-          <tr><td>File dời chỗ</td><td></td><td>650 <span class="cz-chip cz-chip--ok">mã băm khớp</span></td></tr>
-          <tr><td>File mất</td><td></td><td>0 <span class="cz-chip cz-chip--ok">không xoá file nào</span></td></tr>
-          <tr><td>Tìm một skill</td><td>nhớ, đoán, lục thư mục</td><td>gõ <code>/OS-</code></td></tr>
-          <tr><td>Nhìn thanh phiên</td><td>tên đặt mỗi kiểu một khác</td><td>đọc tên là biết ai làm gì</td></tr>
-          <tr><td>Giữ chuẩn</td><td>mình phải nhắc</td><td>đội tự giữ theo luật, có người giữ việc đếm lại</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>5 tên còn lại không phải làm dở. Đó là những thư mục đang có phiên khác mở. Đổi lúc này là gãy việc của người khác. Mỗi tên đã có người giữ và có hạn.</p>
-    <p>Còn một thứ không đo bằng số. Cảm giác hoàn thành. Không dây dưa. Dự án đóng sớm 51 phút so với mốc mình đặt.</p>
-
-    <h3 id="bai-hoc">Ba bài học mang theo</h3>
-    <ul class="cz-arrows">
-      <li><span><strong>Đếm trước, đề xuất sau.</strong> Có số 29 → 5 để báo, không chỉ "đã làm".</span></li>
-      <li><span><strong>Chuẩn bị bảng nguồn → đích và mã băm trước khi xin duyệt.</strong> Duyệt xong, 4 phiếu chạy trong 14 phút.</span></li>
-      <li><span><strong>Người làm không tự chấm.</strong> Kiểm toán độc lập bắt được hai lỗi mà người viết đọc mười lần không thấy.</span></li>
-    </ul>
-  </section>
-
-  <hr />
-
-  <section class="cz-sec">
-    <span class="num" id="mang-ve">Mang về</span>
-    <h2>Chạy trên kho của bạn</h2>
-    <p>Bạn không cần đội AI như mình. Một phiên Claude Code hoặc Codex là đủ. Mình đóng quy trình thành 5 bước, AI đi từng bước, hỏi bạn trước khi đụng vào bất cứ thứ gì.</p>
-    <div class="cz-steps" role="list">
-      <div class="cz-step" role="listitem"><span class="n">1</span><div><b>Audit</b><span>Đếm tên lệch, vẽ bản đồ kho. Ra con số Before. Chỉ đọc.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">2</span><div><b>Phỏng vấn</b><span>AI hỏi bạn từng câu: làm nghề gì, dự án nào đang chạy, thư mục nào cấm đụng.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">3</span><div><b>Đề xuất và chuẩn hoá</b><span>Luật tên 5 lớp của riêng bạn, không chép luật của mình.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">4</span><div><b>Plan triển khai</b><span>Bảng nguồn → đích chia đợt, chạy thử, chỉ ra rủi ro. Chưa đổi gì.</span></div></div>
-      <div class="cz-step" role="listitem"><span class="n">5</span><div><b>Triển khai và kiểm</b><span>Chỉ chạy khi bạn gõ "Đồng ý". Mã băm, sổ đã chuyển, không xoá file. Đếm lại ra After.</span></div></div>
-    </div>
-
-    <div class="cz-navy" id="cau-lenh">
-      <span class="lbl">Một câu lệnh</span>
-      <h3>Dán vào Claude Code hoặc Codex</h3>
-      <div class="cz-cmd" id="cz-cmd">Đọc file chuan-hoa-du-lieu/BAT-DAU.md và chạy quy trình chuẩn hoá dữ liệu cho thư mục này, từng bước một. Không đổi tên, không dời, không xoá gì khi tôi chưa gõ "Đồng ý".<button class="cz-copy" type="button" id="cz-copy">Chép câu lệnh</button></div>
-      <p>Câu lệnh cần gói <code>chuan-hoa-du-lieu</code> nằm trong thư mục bạn mở. Giải nén gói vào đó trước.</p>
-    </div>
-
-    <div class="cz-get" id="nhan-goi">
-      <h3>Nhận gói chuẩn hoá dữ liệu</h3>
-      <p>Trong gói: quy trình 5 bước cho AI đọc, 6 skill, máy đếm tên lệch, máy đổi tên an toàn và luật tên mẫu 5 lớp. Chạy trên macOS, Windows, Linux. Để lại email, gói gửi về hộp thư của bạn cùng Thư Khai Phóng mỗi sáng thứ Bảy.</p>
-      <div class="x10-capture"></div>
+      <figure class="dash" data-visual aria-label="Bảng điều khiển dự án: 29 tên lệch còn 5, 650 file dời, 0 file mất, 14 phút, 2 tiếng">
+        <div class="dash-top">
+          <div class="l"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Báo cáo dự án</span><span class="mono">2026-11-Chuan-hoa-du-lieu</span></div>
+          <span class="pill ok"><i aria-hidden="true"></i>Đã ký đóng</span>
+        </div>
+        <div class="chart">
+          <div class="chart-h">
+            <div><div class="lbl">Tên lệch, đếm bằng máy</div><div class="big">29<span aria-hidden="true">→</span><b>5</b></div></div>
+            <div class="legend" aria-hidden="true"><span><i></i>Trước</span><span><i class="a"></i>Sau</span></div>
+          </div>
+          <div class="plot" aria-hidden="true">
+            <div class="g" style="top:0"><span>30</span></div>
+            <div class="g" style="top:33.333%"><span>20</span></div>
+            <div class="g" style="top:66.666%"><span>10</span></div>
+            <div class="g z" style="top:100%"><span>0</span></div>
+            <div class="bars">
+              <div class="bc"><span class="v">29</span><span class="col" style="height:96.666%"></span></div>
+              <div class="bc a"><span class="v">5</span><span class="col" style="height:16.666%"></span></div>
+            </div>
+          </div>
+          <div class="xlab" aria-hidden="true"><span><b>Trước</b> · lần đếm đầu</span><span><b>Sau</b> · đếm lại</span></div>
+        </div>
+        <div class="kpi">
+          <div><b>650</b><span>file dời chỗ, mã băm khớp</span></div>
+          <div><b>0</b><span>file mất. Không xoá file nào</span></div>
+          <div><b>14<small>phút</small></b><span>cho 4 phiếu đổi tên</span></div>
+          <div><b>2<small>tiếng</small></b><span>chốt đích tới ký đóng</span></div>
+        </div>
+        <div class="track">
+          <div class="lbl"><span>Quy trình đổi tên</span><span class="pill ok"><i aria-hidden="true"></i>5/5 bước xong</span></div>
+          <ol>
+            <li><b>Đếm</b>đề xuất</li>
+            <li><b>Nguồn → đích</b>mã băm</li>
+            <li><b>Duyệt</b>một lần</li>
+            <li><b>Đổi tên</b>sửa chỗ dẫn</li>
+            <li><b>Kiểm</b>độc lập</li>
+          </ol>
+        </div>
+        <figcaption class="dash-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path class="hl" d="M12 8h.01"/></svg>5 tên còn lại là thư mục đang có phiên khác mở. Đổi lúc này là gãy việc của người khác.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <p class="cz-end">Kho của bạn đang có bao nhiêu tên lệch? Bạn đã đếm chưa, hay mới chỉ thấy rối?</p>
+  <div class="body">
+    <div class="wrap">
+      <aside class="side" aria-label="Tóm tắt dự án và mục lục">
+        <div class="sum">
+          <h2>Tóm tắt dự án</h2>
+          <dl>
+            <div><dt>Thời gian</dt><dd>2 tiếng, một buổi tối · 30/11/2026</dd></div>
+            <div><dt>Đội</dt><dd>5 agent AI và Coach, mỗi người một phiên Claude Code</dd></div>
+            <div><dt>Công cụ</dt><dd>Luật tên 5 lớp, máy đếm tên lệch, mã băm, sổ đã chuyển</dd></div>
+            <div><dt>Kết quả</dt><dd><span class="n">29 → 5</span> tên lệch · 650 file dời · 0 file mất</dd></div>
+          </dl>
+        </div>
+        <details class="toc" id="toc">
+          <summary>Mục lục<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="hl" d="M6 9l6 6 6-6"/></svg></summary>
+          <nav aria-label="Mục lục">
+            <ol>
+              <li><a href="#van-de">Vấn đề</a></li>
+              <li><a href="#nguyen-nhan">Nguyên nhân</a></li>
+              <li><a href="#giai-phap">Giải pháp: ba lớp</a></li>
+              <li><a class="sub" href="#luat-ten">A. Luật tên 5 lớp</a></li>
+              <li><a class="sub" href="#may-dem">B. Máy đếm</a></li>
+              <li><a class="sub" href="#quy-trinh">C. Đổi tên không gãy</a></li>
+              <li><a class="sub" href="#doi">Ai làm gì trong đội</a></li>
+              <li><a href="#ket-qua">Kết quả: Trước và Sau</a></li>
+              <li><a class="sub" href="#bai-hoc">Ba bài học</a></li>
+              <li><a href="#mang-ve">Mang về</a></li>
+              <li><a class="sub" href="#cau-lenh">Một câu lệnh</a></li>
+              <li><a class="sub" href="#nhan-goi">Nhận gói</a></li>
+            </ol>
+          </nav>
+        </details>
+      </aside>
 
+      <div class="main">
+        <section class="sec" id="van-de">
+          <div class="chx"><span class="chx-num" aria-hidden="true">I</span><p class="chx-kick">Vấn đề</p></div>
+          <h2>Mình không tìm nổi đồ của chính mình</h2>
+          <p class="drop">Mình điều hành 10X bằng một đội AI. Có người giữ ghế điều phối, có người quản dự án, có người lo hạ tầng, có người kiểm toán. Mỗi người là một phiên Claude Code chạy song song.</p>
+          <p>Đội làm nhanh. Rất nhanh. Mỗi ngày sinh ra hàng chục file. Rồi tới một hôm.</p>
+          <blockquote class="quote">Khi mình không có một cấu trúc tên chuẩn, thì lúc agent tạo ra quá nhiều file, mình không biết tìm ở đâu, cũng không biết quy hoạch như thế nào vì mỗi cái một kiểu. Lúc cần các skill thì cũng chẳng nhớ nổi nó nằm ở đâu. Riêng các tên phiên thôi là đã thấy loằng ngoằng, chẳng có cấu trúc gì cả.<cite>Mình, lúc nhận ra có vấn đề</cite></blockquote>
+          <p>Không phải một chỗ loạn. Mà là năm lớp tên cùng loạn một lúc:</p>
+          <ul class="layers" aria-label="Năm lớp tên cùng loạn">
+            <li><span class="k">Tên phiên</span><span class="v"><code>New chat</code><code>test 3</code><code>phiên mới 2</code></span></li>
+            <li><span class="k">Tên thư mục</span><span class="v"><code>Du an moi</code><code>Projects (old)</code><code>Trainning</code></span></li>
+            <li><span class="k">Tên skill</span><span class="v"><code>/bc-ngan</code><code>/review2</code><code>/check-in</code></span></li>
+            <li><span class="k">Tên dự án</span><span class="v"><code>Khoa hoc moi</code><code>Du an T11</code><code>lam lai</code></span></li>
+            <li><span class="k">Tên file</span><span class="v"><code>final.md</code><code>final 2.md</code><code>bản mới.docx</code><code>(1).pdf</code></span></li>
+          </ul>
+          <p>Loạn xì ngầu hết cả lên. Lúc đó mình biết: đây là vấn đề lớn.</p>
+        </section>
+
+        <section class="sec" id="nguyen-nhan">
+          <div class="chx"><span class="chx-num" aria-hidden="true">II</span><p class="chx-kick">Nguyên nhân</p></div>
+          <h2>Gốc không nằm ở chỗ chứa</h2>
+          <p class="drop">Phản xạ đầu tiên là mua thêm công cụ. Một app ghi chú mới. Một cách sắp thư mục mới.</p>
+          <p class="reframe">Không phải thiếu chỗ chứa. Mà là <em>thiếu luật tên.</em></p>
+          <p>Mình ngồi lại, lần ra ba tầng nguyên nhân. Tầng sau là hệ quả của tầng trước, và tầng cuối lại đẩy ngược về tầng đầu.</p>
+          <div class="loop">
+            <ol>
+              <li class="root"><span class="t">Gốc · 1</span><b>Không có luật tên</b><span class="d">Mỗi phiên AI tự nghĩ một tên. AI không nhớ phiên trước đặt kiểu gì. Một trăm phiên, một trăm kiểu.</span></li>
+              <li><span class="t">Tầng 2</span><b>Không có máy kiểm</b><span class="d">Luật nằm trong một file. Không ai đếm. Tên sai lọt qua mỗi ngày mà không ai biết.</span></li>
+              <li><span class="t">Tầng 3</span><b>Sợ đổi vì sợ gãy</b><span class="d">Một thư mục bị 30 tới 60 chỗ trỏ tới. Đổi tên là gãy, nên tên sai cứ để nguyên.</span></li>
+            </ol>
+            <p class="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path class="hl" d="M4 4v4h4"/></svg>Sợ đổi thì càng loạn. Vòng lặp quay lại từ đầu.</p>
+          </div>
+        </section>
+
+        <section class="sec" id="giai-phap">
+          <div class="chx"><span class="chx-num" aria-hidden="true">III</span><p class="chx-kick">Giải pháp</p></div>
+          <h2>Ba lớp, mỗi lớp cắt một nguyên nhân</h2>
+          <p class="drop">Không có lớp nào quan trọng hơn lớp nào. Thiếu một lớp, vòng lặp quay lại.</p>
+          <div class="fix">
+            <a href="#luat-ten"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path class="hl" d="M9 8h6"/></svg><span class="cut">Cắt nguyên nhân 1</span><b>A. Luật tên 5 lớp</b><span class="d">Viết ra một file. Mọi phiên AI đọc trước khi tạo file.</span></a>
+            <a href="#may-dem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7"/><path class="hl" d="M20 20v-4"/></svg><span class="cut">Cắt nguyên nhân 2</span><b>B. Máy đếm</b><span class="d">Một con số đo được, thay cho cảm giác "đã làm".</span></a>
+            <a href="#quy-trinh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path class="hl" d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="cut">Cắt nguyên nhân 3</span><b>C. Đổi tên không gãy</b><span class="d">Mã băm, sổ đã chuyển, người kiểm độc lập.</span></a>
+          </div>
+
+          <h3 id="luat-ten"><span class="k">A.</span>Luật tên 5 lớp</h3>
+          <p>Mỗi lớp một khuôn. Đọc tên là biết nó là gì, nằm ở đâu, của ai.</p>
+          <div class="anat" role="img" aria-label="Giải phẫu một tên dự án: 2026-11 là tháng mở, Chuan-hoa-du-lieu là tên việc">
+            <span class="sg"><span>2026-11</span><small>tháng mở</small></span><span class="hy">-</span><span class="sg b"><span>Chuan-hoa-du-lieu</span><small>tên việc, không dấu, nối gạch</small></span>
+          </div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Lớp</th><th>Khuôn</th><th>Ví dụ</th></tr></thead>
+              <tbody>
+                <tr><td>Phiên</td><td><code>Tên · chức danh · việc</code></td><td>Chí Công · PM · Chuẩn hoá</td></tr>
+                <tr><td>Skill</td><td><code>/OS-Hệ-Mảng-Việc</code></td><td><code>/OS-Phien-Review</code></td></tr>
+                <tr><td>Dự án</td><td><code>YYYY-MM-Ten</code></td><td><code>2026-11-Chuan-hoa-to-chuc-du-lieu</code></td></tr>
+                <tr><td>Khu</td><td><code>NN-Ten</code></td><td><code>02-Projects</code>, <code>03-Areas</code></td></tr>
+                <tr><td>File</td><td>không dấu, không dấu cách, nối <code>-</code></td><td><code>BIEN-BAN-dong-du-an-2026-11-30.md</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Một chi tiết nhỏ mà mình thích nhất: gõ <code>/OS-</code> là hiện cả họ lệnh. Không phải nhớ nữa.</p>
+
+          <h3 id="may-dem"><span class="k">B.</span>Máy đếm</h3>
+          <p>Trước khi sửa, đếm. Lần đếm đầu tiên ra <strong>29 tên lệch</strong> ngoài danh sách miễn. Có con số rồi mới có Before. Không có số thì chỉ có cảm giác "đã làm".</p>
+          <div class="term" aria-label="Kết quả máy đếm lần đầu">
+            <div class="bar"><span class="mono">dem_ten.py</span><span class="pill bad"><i aria-hidden="true"></i>Chỉ đọc</span></div>
+            <pre><span class="dim">$ python3 dem_ten.py .</span>
+<b>TÊN LỆCH: 29</b>
+<span class="dim">Script này chỉ đọc. Chưa đổi gì.</span></pre>
+          </div>
+
+          <h3 id="quy-trinh"><span class="k">C.</span>Quy trình đổi tên không gãy</h3>
+          <ol class="tl">
+            <li><span class="n">1</span><div class="c"><b>Đếm, rồi đề xuất</b><span>Kèm con số và lý do cho từng tên.</span></div></li>
+            <li><span class="n">2</span><div class="c"><b>Bảng nguồn → đích</b><span>Chụp mã băm từng file trước khi đụng vào.</span></div></li>
+            <li><span class="n">3</span><div class="c"><b>Xin duyệt một lần</b><span>Mình gõ "Đồng ý". Từ 20 file trở lên thì hỏi lại.</span></div></li>
+            <li><span class="n">4</span><div class="c"><b>Đổi tên, sửa chỗ dẫn</b><span>Chỉ sửa file còn dùng. Không xoá file nào.</span></div></li>
+            <li><span class="n">5</span><div class="c"><b>Ghi sổ, kiểm độc lập</b><span>Kiểm toán tự mở bằng chứng, không tin báo cáo.</span></div></li>
+          </ol>
+
+          <h3 id="doi">Ai làm gì trong đội</h3>
+          <ul class="cast">
+            <li><span class="av" aria-hidden="true">TN</span><b>Trung Nguyên · COO</b><span class="d">Điều phối, ký đóng dự án</span></li>
+            <li><span class="av" aria-hidden="true">CC</span><b>Chí Công · PM</b><span class="d">Đếm, đề xuất, lập phiếu, viết biên bản</span></li>
+            <li><span class="av" aria-hidden="true">KC</span><b>Kiên Cường · Hạ tầng</b><span class="d">Đổi tên thư mục, kiểm máy chạy đêm</span></li>
+            <li><span class="av" aria-hidden="true">ĐN</span><b>Đức Nhân · HRM</b><span class="d">Giữ luật tên, sửa danh sách miễn</span></li>
+            <li><span class="av" aria-hidden="true">MT</span><b>Minh Tâm · Kiểm toán</b><span class="d">Băm lại, đếm lại, bắt lỗi biên bản</span></li>
+            <li class="me"><span class="av" aria-hidden="true">CT</span><b>Mình · Coach</b><span class="d">Chốt đích, duyệt, gõ "Đồng ý"</span></li>
+          </ul>
+          <div class="callout">
+            <div class="h">Chi tiết mình nhớ nhất</div>
+            <p>Biên bản đóng dự án bị kiểm toán trả về hai lần. Lần đầu vì còn sót tên một doanh nghiệp khách trong hai file. Lần hai vì ghi sai số tên đã đổi. Sửa xong mới được ký. Đó mới là "xong".</p>
+          </div>
+        </section>
+
+        <section class="sec" id="ket-qua">
+          <div class="chx"><span class="chx-num" aria-hidden="true">IV</span><p class="chx-kick">Kết quả</p></div>
+          <h2>Trước và Sau</h2>
+          <figure class="papers" data-visual>
+            <div class="pp b"><span class="lbl">Trước</span><span class="big">29</span><span class="cap">tên lệch, đếm bằng máy</span><img src="assets/ba-before.svg" width="440" height="200" alt="29 tờ hồ sơ nằm lộn xộn" loading="lazy" /></div>
+            <div class="mid" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="pp a"><span class="lbl">Sau</span><span class="big">5</span><span class="cap">tên còn lại, mỗi tên có người giữ và có hạn</span><img src="assets/ba-after.svg" width="440" height="200" alt="5 tờ hồ sơ xếp thẳng hàng, mỗi tờ có nhãn" loading="lazy" /></div>
+          </figure>
+          <p>Bấm Trước hoặc Sau để xem cùng năm cái tên trước và sau khi có luật.</p>
+          <div class="ba" id="ba" data-v="truoc">
+            <div class="ba-h">
+              <div class="seg" role="group" aria-label="Chọn trạng thái để so sánh">
+                <button type="button" data-v="truoc" aria-pressed="true">Trước</button>
+                <button type="button" data-v="sau" aria-pressed="false">Sau</button>
+              </div>
+              <div class="ba-count" aria-live="polite"><span class="old"><b>29</b> tên lệch · mỗi phiên một kiểu</span><span class="new"><b class="a">5</b> tên lệch · một luật cho cả đội</span></div>
+            </div>
+            <div class="ba-meter-wrap" aria-hidden="true">
+              <div class="ba-meter"><i></i></div>
+              <div class="ba-meter-cap"><span>0</span><span>29 tên lệch lúc đầu</span></div>
+            </div>
+            <ul class="ba-list">
+              <li><span class="k">Dự án</span><span class="nm old">Du an moi FINAL</span><span class="nm new">2026-11-Chuan-hoa-du-lieu</span><span class="s"><span class="pill bad old"><i aria-hidden="true"></i>lệch</span><span class="pill ok new"><i aria-hidden="true"></i>chuẩn</span></span></li>
+              <li><span class="k">Phiên</span><span class="nm old">New chat</span><span class="nm p new">Chí Công · PM · Chuẩn hoá</span><span class="s"><span class="pill bad old"><i aria-hidden="true"></i>lệch</span><span class="pill ok new"><i aria-hidden="true"></i>chuẩn</span></span></li>
+              <li><span class="k">Phiên</span><span class="nm old">test 3</span><span class="nm p new">Minh Tâm · Kiểm toán</span><span class="s"><span class="pill bad old"><i aria-hidden="true"></i>lệch</span><span class="pill ok new"><i aria-hidden="true"></i>chuẩn</span></span></li>
+              <li><span class="k">File</span><span class="nm old">Báo cáo tháng (1).docx</span><span class="nm new">BAO-CAO-thang-2026-11-30.md</span><span class="s"><span class="pill bad old"><i aria-hidden="true"></i>lệch</span><span class="pill ok new"><i aria-hidden="true"></i>chuẩn</span></span></li>
+              <li><span class="k">Skill</span><span class="nm old">/review2</span><span class="nm new">/OS-Phien-Review</span><span class="s"><span class="pill bad old"><i aria-hidden="true"></i>lệch</span><span class="pill ok new"><i aria-hidden="true"></i>chuẩn</span></span></li>
+            </ul>
+            <p class="ba-foot">5 tên còn lại không phải làm dở. Đó là những thư mục đang có phiên khác mở. Đổi lúc này là gãy việc của người khác.</p>
+          </div>
+          <div class="stats">
+            <div><b>650</b><span>file dời chỗ, mã băm khớp</span></div>
+            <div><b>0</b><span>file mất. Không xoá file nào</span></div>
+            <div><b>51<small>phút</small></b><span>đóng sớm so với mốc mình đặt</span></div>
+          </div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Việc</th><th>Before</th><th>After</th></tr></thead>
+              <tbody>
+                <tr><td>Tìm một skill</td><td>nhớ, đoán, lục thư mục</td><td>gõ <code>/OS-</code></td></tr>
+                <tr><td>Nhìn thanh phiên</td><td>tên đặt mỗi kiểu một khác</td><td>đọc tên là biết ai làm gì</td></tr>
+                <tr><td>Giữ chuẩn</td><td>mình phải nhắc</td><td>đội tự giữ theo luật, có người đếm lại</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Còn một thứ không đo bằng số. Cảm giác hoàn thành. Không dây dưa.</p>
+
+          <h3 id="bai-hoc">Ba bài học mang theo</h3>
+          <ol class="lessons">
+            <li><span class="n">1</span><div><b>Đếm trước, đề xuất sau.</b><span>Có số 29 → 5 để báo, không chỉ "đã làm".</span></div></li>
+            <li><span class="n">2</span><div><b>Chuẩn bị bảng nguồn → đích và mã băm trước khi xin duyệt.</b><span>Duyệt xong, 4 phiếu chạy trong 14 phút.</span></div></li>
+            <li><span class="n">3</span><div><b>Người làm không tự chấm.</b><span>Kiểm toán độc lập bắt được hai lỗi mà người viết đọc mười lần không thấy.</span></div></li>
+          </ol>
+        </section>
+
+        <section class="sec" id="mang-ve">
+          <div class="chx"><span class="chx-num" aria-hidden="true">V</span><p class="chx-kick">Mang về</p></div>
+          <h2>Chạy trên kho của bạn</h2>
+          <p class="drop">Bạn không cần đội AI như mình. Một phiên Claude Code hoặc Codex là đủ. Mình đóng quy trình thành 5 bước, AI đi từng bước, hỏi bạn trước khi đụng vào bất cứ thứ gì.</p>
+          <ol class="steps">
+            <li><span class="n">01</span><b>Audit</b><span>Đếm tên lệch, ra số Before. Chỉ đọc.</span></li>
+            <li><span class="n">02</span><b>Phỏng vấn</b><span>AI hỏi bạn từng câu, cả vùng cấm đụng.</span></li>
+            <li><span class="n">03</span><b>Đề xuất</b><span>Luật tên 5 lớp của riêng bạn.</span></li>
+            <li><span class="n">04</span><b>Plan</b><span>Bảng nguồn → đích, chạy thử. Chưa đổi gì.</span></li>
+            <li><span class="n">05</span><b>Triển khai</b><span>Chỉ khi bạn gõ "Đồng ý". Đếm lại ra After.</span></li>
+          </ol>
+
+          <div class="navy" id="cau-lenh">
+            <span class="lbl">Một câu lệnh</span>
+            <h3>Dán vào Claude Code hoặc Codex</h3>
+            <div class="cmd" id="cz-cmd">Đọc file chuan-hoa-du-lieu/BAT-DAU.md và chạy quy trình chuẩn hoá dữ liệu cho thư mục này, từng bước một. Không đổi tên, không dời, không xoá gì khi tôi chưa gõ "Đồng ý".</div>
+            <div class="cmd-row">
+              <p>Câu lệnh cần gói <code>chuan-hoa-du-lieu</code> nằm trong thư mục bạn mở. Giải nén gói vào đó trước.</p>
+              <button class="btn copy" type="button" id="cz-copy">Chép câu lệnh</button>
+            </div>
+          </div>
+
+          <div class="get" id="nhan-goi">
+            <h3>Nhận gói chuẩn hoá dữ liệu</h3>
+            <p>Trong gói: quy trình 5 bước cho AI đọc, 6 skill, máy đếm tên lệch, máy đổi tên an toàn và luật tên mẫu 5 lớp. Chạy trên macOS, Windows, Linux. Để lại email, gói gửi về hộp thư của bạn cùng Thư Khai Phóng mỗi sáng thứ Bảy.</p>
+            <div class="x10-capture"></div>
+          </div>
+        </section>
+
+        <p class="end">Kho của bạn đang có bao nhiêu tên lệch? Bạn đã đếm chưa, hay mới chỉ thấy rối?</p>
+      </div>
+    </div>
   </div>
 </article>
 </main>
 
 <div id="site-footer"></div>
-<script src="/header.js"></script>
 <script src="/footer.js"></script>
 <script src="/icons.js"></script>
 <script src="/capture.js" defer></script>
 <script>
 (function(){
-  var b=document.getElementById('cz-copy');
-  if(!b||!navigator.clipboard)return;
-  b.addEventListener('click',function(){
-    var t=document.getElementById('cz-cmd').firstChild.textContent.trim();
-    navigator.clipboard.writeText(t).then(function(){b.textContent='Đã chép';setTimeout(function(){b.textContent='Chép câu lệnh';},2000);});
+  /* Menu mobile */
+  var hd=document.getElementById('hd'),mb=document.getElementById('menu-btn');
+  mb.addEventListener('click',function(){var o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false');});
+
+  /* Chép câu lệnh */
+  var cp=document.getElementById('cz-copy');
+  if(cp&&navigator.clipboard){cp.addEventListener('click',function(){
+    navigator.clipboard.writeText(document.getElementById('cz-cmd').textContent.trim()).then(function(){cp.textContent='Đã chép';setTimeout(function(){cp.textContent='Chép câu lệnh';},2000);});
+  });}
+
+  /* Trước | Sau */
+  var ba=document.getElementById('ba'),bs=[].slice.call(ba.querySelectorAll('.seg button'));
+  function setV(v){ba.setAttribute('data-v',v);bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===v?'true':'false');});}
+  bs.forEach(function(b,i){
+    b.addEventListener('click',function(){setV(b.getAttribute('data-v'));});
+    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();var n=bs[(i+1)%2];n.focus();setV(n.getAttribute('data-v'));}});
   });
-})();
-</script>
-<script>
-(function(){
-  var nav=document.getElementById('cz-toc'); if(!nav)return;
-  var btn=nav.querySelector('.cz-toc__btn');
-  var wide=window.matchMedia('(min-width:1200px)');
-  function setOpen(o){nav.setAttribute('data-open',o?'true':'false');btn.setAttribute('aria-expanded',o?'true':'false');}
-  setOpen(wide.matches);
-  if(wide.addEventListener)wide.addEventListener('change',function(e){setOpen(e.matches);});
-  btn.addEventListener('click',function(){setOpen(nav.getAttribute('data-open')!=='true');});
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)setOpen(false);});});
-  var links=[].slice.call(nav.querySelectorAll('a'));
-  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
-  function spy(){
-    var y=window.scrollY+140, cur=0;
-    targets.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
-    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
-  }
-  /* Mục lục cố định không được đè footer: khi footer lên tới đáy mục lục thì đẩy mục lục lên theo. */
-  var foot=document.getElementById('site-footer');
-  function clamp(){
-    if(!wide.matches||!foot){nav.style.transform='';return;}
-    var over=96+nav.offsetHeight+24-foot.getBoundingClientRect().top;
-    nav.style.transform=over>0?'translateY('+(-over)+'px)':'';
-  }
-  function onScroll(){spy();clamp();}
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',clamp);
-  btn.addEventListener('click',clamp);
-  onScroll();
+
+  /* Mục lục: mở sẵn trên desktop, theo dõi mục đang đọc */
+  var toc=document.getElementById('toc'),wide=window.matchMedia('(min-width:960px)');
+  function syncOpen(){toc.open=wide.matches;}
+  syncOpen(); if(wide.addEventListener)wide.addEventListener('change',syncOpen);
+  var links=[].slice.call(toc.querySelectorAll('a'));
+  var tg=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  links.forEach(function(a){a.addEventListener('click',function(){if(!wide.matches)toc.open=false;});});
+  var tick=false;
+  function spy(){tick=false;var y=window.scrollY+140,cur=-1;
+    tg.forEach(function(t,i){if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=i;});
+    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy);}},{passive:true});
+  spy();
 })();
 </script>
 </body>
