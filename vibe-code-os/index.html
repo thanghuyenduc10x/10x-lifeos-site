@@ -264,7 +264,7 @@ a.case-imglink{display:block}a.case-imglink:hover .case-img{border-color:var(--b
 </div>
 <div class="reframe">Không phải một đường thẳng kiểu thác nước. Mà là một <b>vòng lặp ngắn</b> — chặng 7 nối ngược về chặng 1, mỗi vòng khởi động từ vạch xa hơn.</div>
 <div class="acc" id="acc-1">
-<div class="acc-head"><div class="acc-no">1</div><div class="acc-ttl"><div class="t">Ý — Bắt lấy một ý tưởng (Idea &amp; Validation)</div><div class="s">Không phải 'app hay để tặng'. Mà là 'MÓN này, cho NGƯỜI này có tên thật, đỡ khổ đúng CHỖ này'.</div></div><svg class="acc-caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="acc-head"><div class="acc-no">1</div><div class="acc-ttl"><div class="t">Ý — Bắt lấy một ý tưởng (Idea &amp; Validation)</div><div class="s">Không phải 'app hay để tặng'. Mà là 'MÓN này, cho NGƯỜI này có tên thật, bớt khổ đúng CHỖ này'.</div></div><svg class="acc-caret" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
 <div class="acc-body"><div class="acc-body-inner">
 <div class="pk foc">Điểm mấu chốt</div><div class="big">Chốt ĐÚNG 1 việc (Job-To-Be-Done) + 1 người dùng đầu tiên có tên + rủi ro/ràng buộc lớn nhất — và quyết sớm 'tự xây hay FORK' một dự án mã nguồn mở khi phần lõi quá khó.</div>
 <div class="pk met">Chỉ số theo dõi</div><div class="metrics">
@@ -423,7 +423,7 @@ a.case-imglink{display:block}a.case-imglink:hover .case-img{border-color:var(--b
 <div class="pk foc" style="margin:26px 0 10px;font-size:12px">1 · Ý tưởng (Ý — bắt lấy một ý)</div>
 <div class="prompt">
 <div class="prompt-h"><div class="pt">Cố vấn khó tính soi ý tưởng + gãi đúng chỗ ngứa</div><button class="copy-btn">Copy</button></div>
-<pre>Mình muốn làm một app nhỏ chạy offline để <span class="fill">[làm việc X]</span> cho <span class="fill">[người nhận có tên thật: vd mình / mẹ mình / bạn A]</span>. Hãy đóng vai một cố vấn khó tính, ĐỪNG vội khen. Hỏi ngược mình từng câu: (1) ai dùng, dùng lúc nào? (2) nếu KHÔNG có app này thì họ đang xoay xở ra sao? (3) mình có tự dùng nó mỗi ngày không? Sau đó giúp mình viết lại thành đúng MỘT câu dưới 20 từ theo khuôn &quot;món <span class="fill">[X]</span> này, cho <span class="fill">[người này]</span>, đỡ khổ chỗ <span class="fill">[Y]</span>&quot;. Cuối cùng chốt giúp mình: tính năng LÕI đúng 1 (tối đa 3), và những thứ nên để lần sau.</pre>
+<pre>Mình muốn làm một app nhỏ chạy offline để <span class="fill">[làm việc X]</span> cho <span class="fill">[người nhận có tên thật: vd mình / mẹ mình / bạn A]</span>. Hãy đóng vai một cố vấn khó tính, ĐỪNG vội khen. Hỏi ngược mình từng câu: (1) ai dùng, dùng lúc nào? (2) nếu KHÔNG có app này thì họ đang xoay xở ra sao? (3) mình có tự dùng nó mỗi ngày không? Sau đó giúp mình viết lại thành đúng MỘT câu dưới 20 từ theo khuôn &quot;món <span class="fill">[X]</span> này, cho <span class="fill">[người này]</span>, bớt khổ chỗ <span class="fill">[Y]</span>&quot;. Cuối cùng chốt giúp mình: tính năng LÕI đúng 1 (tối đa 3), và những thứ nên để lần sau.</pre>
 <div class="prompt-why">→ Vì sao chạy: Ép nói tên người nhận + nỗi đau trong 1 câu trước khi gõ code — chưa gọi được tên thì đừng đụng vào code (bài học nhịp Ý).</div>
 </div>
 <div class="prompt">
@@ -749,7 +749,7 @@ function genRoadmap(){
   const out=document.getElementById('gen-out');
   let h='<div class="panel" style="padding:clamp(20px,3vw,28px)">';
   h+='<div class="gen-title">Roadmap cho <em>'+esc(app)+'</em></div>';
-  const line=[who&&('cho '+esc(who)),pain&&('đỡ khổ chỗ: '+esc(pain))].filter(Boolean).join(' · ');
+  const line=[who&&('cho '+esc(who)),pain&&('bớt khổ chỗ: '+esc(pain))].filter(Boolean).join(' · ');
   h+='<div class="gen-sub">'+(line||'Điền người nhận &amp; nỗi đau để câu chốt sắc hơn.')+'</div>';
   PHASES.forEach((p,i)=>{
     h+='<div class="ck-group"><div class="gh"><span>'+(i+1)+' · '+esc(p.name)+'</span><span class="pct"></span></div><div class="ck">';

@@ -254,7 +254,7 @@ function play(from){
   let i=from||0;
   function next(){
     show(i);
-    // chạy một vòng rồi DỪNG ở màn cuối (không lặp vô hạn -> đỡ ngốn pin)
+    // chạy một vòng rồi DỪNG ở màn cuối (không lặp vô hạn -> tiết kiệm pin)
     if(i < scenes.length-1){
       timer=setTimeout(()=>{ i++; next(); }, durations[i]);
     }
